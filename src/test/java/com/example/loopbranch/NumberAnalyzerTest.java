@@ -13,14 +13,26 @@ class NumberAnalyzerTest {
     }
 
     @Test
-    void shouldBuildFizzBuzzSequenceForFifteen() {
-        String expected = "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz";
-        assertEquals(expected, analyzer.buildFizzBuzzSequence(15));
+    void shouldReturnNormalNumberWhenNotFizzOrBuzz() {
+        assertEquals("1", analyzer.buildFizzBuzzSequence(1));
+        assertEquals("1 2 4", analyzer.buildFizzBuzzSequence(4));
     }
 
     @Test
-    void shouldUseFizzOnlyForThreeAndMultiplesOfThree() {
-        String expected = "1 2 Fizz";
-        assertEquals(expected, analyzer.buildFizzBuzzSequence(3));
+    void shouldReturnFizzForMultiplesOfThreeOnly() {
+        assertEquals("1 2 Fizz", analyzer.buildFizzBuzzSequence(3));
+        assertEquals("1 2 Fizz 4 Fizz", analyzer.buildFizzBuzzSequence(6));
+    }
+
+    @Test
+    void shouldReturnBuzzForMultiplesOfFiveOnly() {
+        assertEquals("1 2 Fizz 4 Buzz", analyzer.buildFizzBuzzSequence(5));
+        assertEquals("1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz", analyzer.buildFizzBuzzSequence(10));
+    }
+
+    @Test
+    void shouldReturnFizzBuzzForMultiplesOfFifteen() {
+        String expected = "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz";
+        assertEquals(expected, analyzer.buildFizzBuzzSequence(15));
     }
 }
